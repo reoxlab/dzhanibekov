@@ -1,115 +1,111 @@
-# SPEC — dzhanibekov v1.0.0 (Reox Lab)
+# SPEC — Dzhanibekov v1.1.0 (RE-RENDER, esqueleto maestro)
 
-## Proyecto
-Vídeo vertical 1080x1920, 30 fps, unos 46 segundos, del efecto Dzhanibekov
-(teorema de la raqueta de tenis). Adaptación del reel de @physmagic
-«The Dzhanibekov effect» (14 s en bucle), con la física real integrada:
-las ecuaciones de Euler del cuerpo rígido, no vuelcos actuados a mano.
+## Contexto
 
-## El original (referencia, NO copiar su música ni su texto en inglés)
-- Objeto en forma de T: barra larga dorada con esfera dorada en cada
-  extremo, esfera central azul, y perpendicular un mango cilíndrico rosa
-  con esfera blanca en la punta.
-- Gira alrededor del mango rosa (su eje intermedio, omega2).
-- A la derecha, fija en el espacio, una flecha dorada marcada L con una
-  línea punteada dorada: el momento angular, que NUNCA se mueve.
-- Lectura «omega2 = ±1,19 turns/s» y contador «flips: 0, 1, 2, 3, 4...».
-- Gráfica en vivo t = 0 a 14 s, «spin (turns/s)» de -1,0 a +1,19:
-  curva rosa (omega2, casi cuadrada), dorada (omega1, picos de ±1,18 en
-  cada vuelco), azul (omega3, picos de unos 0,45).
-- Abajo siempre visibles: ecuación «I2 omega2_punto = (I3 - I1) omega3 omega1»,
-  valores «I1 = 0,51 < I2 = 0,67 < I3 = 1,18», frase sobre la inestabilidad
-  del eje intermedio y la marca del autor.
-- Un vuelco cada unos 3 s. Historia: en 1985 el cosmonauta Vladimir
-  Dzhanibekov vio una tuerca girando en la estación espacial hacer esto.
+Re-render de `dzhanibekov` v1.0.0 a v1.1.0. La v1.0.0 NO cumple
+el esqueleto maestro (guía de marca §2.3): dura 46 s, abre con
+portada estática de 4 s («El efecto Dzhanibekov»), no tiene
+fragmento de código a mitad del vídeo y la tarjeta de suscripción
+aparece ya en t≈40 s (6 s antes del final). La física y los
+números medidos NO cambian. El texto de publicación se conserva
+tal cual. **Agendado mar 22 dic 2026 19:00 CST en las 5 redes.**
 
-## Física (obligatoria, con tests)
-Ecuaciones de Euler sin torque, en el sistema del cuerpo:
-  I1 * domega1/dt = (I2 - I3) * omega2 * omega3
-  I2 * domega2/dt = (I3 - I1) * omega3 * omega1
-  I3 * domega3/dt = (I1 - I2) * omega1 * omega2
-Momentos de inercia (unidades arbitrarias, documentadas en docs/modelo.md):
-  I1 = 0,51 ; I2 = 0,67 ; I3 = 1,18  (I1 < I2 < I3).
-Condición inicial: giro alrededor del eje intermedio,
-  omega2 = +1,19 vueltas/s (= 1,19 * 2pi rad/s),
-  con una perturbación pequeña en omega1 y omega3 (del orden de 0,02
-  vueltas/s) para sembrar la inestabilidad.
-Integrar con scipy solve_ivp (método DOP853 o RK45, tolerancias 1e-10)
-y la orientación con cuaterniones (q_punto = 0,5 * q (x) (0, omega_cuerpo)).
-Ajustar la perturbación inicial de modo que el periodo entre vuelcos sea
-de unos 3 s y omega2 oscile entre +1,19 y -1,19 vueltas/s; documentar
-en docs/modelo.md la perturbación elegida y cualquier desviación respecto
-al original.
-Conservación a verificar con tests: el módulo del momento angular |L|
-y la energía cinética de rotación se conservan (deriva relativa menor
-que 1e-6 en toda la integración). Detectar los vuelcos como los cruces
-por cero de omega2 y medir el periodo medio entre vuelcos.
+Repo: `/home/rixuko/dzhanibekov` (rama `dev`, remoto `origin`
+Gitea `fpena/dzhanibekov`). Entorno Magi: el venv del proyecto
+según README (scipy, pytest). Música: la del proyecto
+(«Heroic Age» de Kevin MacLeod, CC-BY 3.0 — verificar en el repo).
+Logo v2: `/home/rixuko/logotipo-horizontal-v2-blanco.png`.
 
-## Estructura del vídeo (46 s, en español, todo en pantalla)
-1. Portada (0-4 s): título «El efecto Dzhanibekov» y subtítulo
-   «gira sobre su eje intermedio... y se voltea sola».
-2. La escena (4-30 s): el objeto en T girando sobre fondo negro
-   estrellado, la flecha L dorada fija a la derecha, la gráfica en vivo
-   de omega1/omega2/omega3, el contador de vuelcos y la lectura de omega2.
-   Se ven al menos 4 vuelcos, uno cada unos 3 s.
-3. La explicación (30-40 s): los tres ejes con sus momentos de inercia
-   (I1 < I2 < I3), la ecuación de Euler del eje intermedio, la historia
-   de Dzhanibekov 1985 y el teorema de la raqueta: sobre el eje mayor o
-   menor el giro es estable, sobre el intermedio cualquier bamboleo crece
-   hasta voltear el objeto.
-4. Cierre (40-46 s): frase de cierre y tarjeta de suscripción SOLO al
-   final: «Ciencia y tecnología sin humo» y @reoxlab, más el crédito
-   «Simulado con Python» y la música acreditada.
+## PROHIBIDO re-correr la simulación
 
-## Diseño y marca
-- Fondo negro estrellado. Colores del objeto como el original (barra
-  dorada, esferas doradas, centro azul, mango rosa, punta blanca).
-- Marca Reox Lab: vino #80001E, dorado #CCA757, carbón #131315,
-  tipografía Montserrat (en /home/rixuko/.fonts/Montserrat-Variable.ttf).
-- TODO el texto en pantalla EN ESPAÑOL y en sistema métrico (vueltas/s,
-  sin unidades imperiales). Sin voz genérica: solo texto en pantalla.
-- Música de fondo: assets/heroic-age.mp3 («Heroic Age» de Kevin MacLeod,
-  CC-BY 3.0, acreditada en el cierre y en el README).
+La integración de las ecuaciones de Euler YA está medida
+(|L| y energía conservados con deriva < 1e-6, periodo entre
+vuelcos ~3 s). **NO se recalcula nada.** El re-render es SOLO un
+re-corte del vídeo a partir de la integración que ya existe.
 
-## Entorno y herramientas
-- Python del venv /home/rixuko/venvs/wifi-es-luz/bin/python
-  (pygame 2.6.1, numpy, scipy, matplotlib disponibles; verifica con
-  python -c import antes de asumir).
-- Render con pygame (proyección 3D propia, como en volumen-cilindricas),
-  audio mezclado con ffmpeg si hace falta.
-- Trabaja con nice 19: en Magi también corren la etapa F de la escudería,
-  el CFD v0.2.0 de ventilador-dentro-fuera y el coordinador de
-  triangulo-arrastre. No satures la máquina.
+## Entrega
 
-## Entregables (todo en /home/rixuko/dzhanibekov)
-- src/dzhanibekov/: fisica.py (Euler + cuaterniones), render.py
-  (escena 3D y gráfica), video.py (orquestación y mezcla con música).
-- tests/: pytest con tests de conservación de |L| y energía, periodo
-  entre vuelcos (unos 3 s), omega2 entre ±1,19 vueltas/s, y tests de
-  render/vídeo (dimensiones 1080x1920, duración, existencia del mp4).
-- README.md: método, números y cómo reproducir. docs/modelo.md:
-  ecuaciones, perturbación elegida, periodo medido, desviaciones.
-- docs/texto-publicacion.md: texto de publicación en español
-  (Instagram/Threads/Facebook/YouTube), sin publicar nada.
-- Nota Obsidian en el baúl /home/reox/reoxlab/ReoxLab/Notas/
-  (carpeta Proyectos/dzhanibekov/), con permisos reox:reox 664 y ACL
-  user:rixuko:rw- (usa sudo -n para chown/chmod/setfacl en ese orden).
-- out/dzhanibekov-v010-9x16.mp4 (1080x1920, 30 fps, unos 46 s).
-- .gitignore (out/, __pycache__, .pytest_cache, graphify-out/).
-- Graphify local en graphify-out/ (graphify extract . --code-only y
-  graphify cluster-only . --no-label; la llave Gemini está vacía, así
-  que sin etiquetar).
+- Vídeo: `out/dzhanibekov-9x16-v110.mp4`, **45,0 s exactos**,
+  1080×1920, 30 fps, h264, **con pista de audio real**
+  (música CC0, sin voz genérica, sin narración).
+- Español en pantalla, unidades SI (vueltas/s), **una cifra por
+  plano**.
+- Sin leyenda de crédito al autor original en el vídeo (tampoco
+  «la marca del autor» del original).
+- Toda función nueva o tocada lleva comentario/docstring en español.
+- Tests en verde (pytest del proyecto).
+- Commit en `dev` + push a `origin/dev`. Informe con HEAD, tests,
+  md5 del vídeo y números medidos. Actualizar la estructura del
+  `SPEC.md` al esqueleto maestro.
 
-## Reglas duras
-- TODA función con docstring en español: qué hace, parámetros, qué
-  devuelve y lo no obvio. Sin excepciones, incluyendo helpers y tests.
-- Todo en español y sistema métrico. Citar la herramienta en pantalla
-  y en docs («Simulado con Python»).
-- NO inventar números: los vuelcos y las curvas salen de la integración.
-- NO usar la música del original (karaoke con derechos); solo Heroic Age.
-- NO publicar nada en redes. NO tocar nada fuera de este repo.
-- Al terminar: git init, remote origin
-  ssh://git@192.168.1.113:2222/fpena/dzhanibekov.git, commit en dev y
-  push. Verifica con git ls-remote origin dev que coincida con el HEAD.
-- Copia el vídeo final a ~/workspace/reoxlab/ NO: el vídeo final queda
-  en out/ y el coordinador lo copiará al workspace; tú solo déjalo en out/.
+## Esqueleto maestro (45 s, guía §2.3)
+
+Capas fijas: logo v2 (gráfico, no solo texto) en cabecera desde el
+fotograma 0 junto a `REOX LAB`; pastilla «Simulado con Python»
+bajo la cabecera (y ≈ 130–200); simulación a cuadro completo 9:16;
+música CC0; zonas seguras libres.
+
+1. **0–3 s — Gancho:** el objeto en T YA girando y volteándose
+   desde el fotograma 0 (giro sobre el eje intermedio, con la
+   flecha L dorada fija), con la pregunta en grande encima
+   (1 línea): «¿Por qué se voltea sola?». Cero código. Nada de
+   portada estática de 4 s.
+2. **3–10 s — Referencia:** se señalan el objeto en T, su eje
+   intermedio (el mango rosa, ω₂) y la flecha L fija en el
+   espacio; la condición que se va a variar es el eje de giro.
+3. **10–20 s — Cambio:** el giro sobre el eje intermedio con la
+   gráfica en vivo de ω₁/ω₂/ω₃ y el contador de vuelcos; se ven
+   los primeros vuelcos (uno cada ~3 s).
+4. **20–24 s — Núcleo técnico:** sobre la simulación, fragmento
+   FIJO de 1–6 líneas clave del código real, letra grande, sin
+   recortar. Usar líneas reales de `src/dzhanibekov/fisica.py`
+   (las ecuaciones de Euler, p. ej.
+   `I2 * domega2/dt = (I3 - I1) * omega3 * omega1`).
+   El archivo completo queda en el repo y enlazado en la descripción.
+5. **24–36 s — Contraste:** el giro sobre el eje intermedio
+   (inestable, se voltea) frente al giro sobre el eje mayor o
+   menor (estable, no se voltea), misma escala; la gráfica muestra
+   ω₂ oscilando entre +1,19 y −1,19 vueltas/s.
+6. **36–42 s — Veredicto:** se responde la pregunta inicial:
+   «El cuerpo se voltea. L conserva su dirección.» El giro sobre
+   el eje intermedio es inestable: cualquier bamboleo crece hasta
+   voltear el objeto (teorema de la raqueta; Dzhanibekov, 1985).
+   Cifra: I₁ = 0,51 < I₂ = 0,67 < I₃ = 1,18.
+7. **42–45 s — Tarjeta final (3 s, diseño único):** fondo vino
+   `#80001E`, «¡Suscríbete!» en dorado, lema «Ciencia y tecnología
+   sin humo» en blanco, `@reoxlab` en dorado. Solo al final
+   (la v1.0.0 la mostraba desde t≈40: ahora solo 42–45 s).
+
+## Números (NO cambian)
+
+- I₁ = 0,51 ; I₂ = 0,67 ; I₃ = 1,18 (I₁ < I₂ < I₃).
+- ω₂ = ±1,19 vueltas/s; un vuelco cada ~3 s (al menos 4 vuelcos
+  visibles en el vídeo).
+- Ecuaciones de Euler sin torque; |L| y energía cinética de
+  rotación conservados (deriva relativa < 1e-6).
+
+## Qué quitar respecto a v1.0.0
+
+- La portada estática de 0–4 s.
+- La duración 46 s (ahora 45,0 s exactos).
+- La tarjeta de suscripción visible desde t≈40 s.
+- Cualquier marca o mención visible al autor original.
+
+## Render
+
+Reutilizar `src/dzhanibekov/render.py` y `video.py` adaptando
+duraciones y escenas al esqueleto de arriba (la física no cambia).
+Añadir/actualizar tests: duración 45,0 s; 1080×1920; 30 fps;
+pista de audio presente; primer fotograma con simulación en
+movimiento (no portada); tarjeta final solo en los últimos 3 s.
+
+## Verificación antes de entregar
+
+- `ffprobe`: 1080×1920, 30 fps, 45,0 s, pista de audio presente.
+- Fotogramas leídos: t≈0 (gancho en movimiento), t≈22 (núcleo
+  técnico), t≈39 (veredicto), t≈43,5 (tarjeta).
+- `md5sum` del vídeo anotado en el informe.
+- `git log --oneline -3` y `git status` limpio tras el push;
+  HEAD = origin/dev.
+- Crons (SOLO tras verificar): actualizar la ruta del vídeo en sus
+  3 crons (IG/Threads, FB/YT, X).

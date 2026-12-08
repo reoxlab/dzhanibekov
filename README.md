@@ -1,8 +1,8 @@
-# El efecto Dzhanibekov · Reox Lab v1.0.0
+# El efecto Dzhanibekov · Reox Lab v1.1.0
 
 Se integra el giro libre de un cuerpo rígido sobre su eje intermedio y se representa con una T. La flecha dorada indica la dirección del momento angular en el espacio. Las curvas, la orientación y los nueve vuelcos se obtienen de una misma trayectoria. Entre cruces consecutivos de la velocidad angular intermedia se miden 3,004771 s en promedio.
 
-**Simulado con Python.** Se emplea DOP853 en SciPy para resolver las ecuaciones de Euler y la orientación por cuaterniones. Con pygame se proyecta la T y se dibuja la gráfica. FFmpeg codifica 1 380 fotogramas de 1080 × 1920 px a 30 fps y mezcla el audio para un total de 46 s.
+**Simulado con Python.** Se emplea DOP853 en SciPy para resolver las ecuaciones de Euler y la orientación por cuaterniones. Con pygame se proyecta la T, la comparativa con el eje mayor estable y la gráfica en vivo siguiendo el esqueleto maestro. FFmpeg codifica 1 350 fotogramas de 1080 × 1920 px a 30 fps y mezcla el audio para un total de 45 s exactos.
 
 ## Reproducción
 
@@ -19,7 +19,7 @@ nice -n 19 graphify extract . --code-only
 nice -n 19 graphify cluster-only . --no-label
 ```
 
-El vídeo se escribe en `out/dzhanibekov-v010-9x16.mp4`. Las pruebas de conservación se ejecutan sobre 26 001 instantes, con una separación de 1 ms. Se obtiene una deriva relativa máxima de 2,18 × 10⁻¹⁰ para el módulo del momento angular y de 4,36 × 10⁻¹⁰ para la energía. El [modelo](docs/modelo.md) especifica las condiciones iniciales y los cruces. El [texto de publicación](docs/texto-publicacion.md) queda sujeto a revisión de Francisco.
+El vídeo se escribe en `out/dzhanibekov-9x16-v110.mp4`. Las pruebas de conservación se ejecutan sobre 26 001 instantes, con una separación de 1 ms. Se obtiene una deriva relativa máxima de 2,18 × 10⁻¹⁰ para el módulo del momento angular y de 4,36 × 10⁻¹⁰ para la energía. El [modelo](docs/modelo.md) especifica las condiciones iniciales y los cruces. El [texto de publicación](docs/texto-publicacion.md) queda sujeto a revisión de Francisco.
 
 ## Créditos
 
