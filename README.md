@@ -23,6 +23,6 @@ El vídeo se escribe en `out/dzhanibekov-9x16-v110.mp4`. Las pruebas de conserva
 
 ## Créditos
 
-Referencia visual indicada para la adaptación · «The Dzhanibekov effect», @physmagic.
+Referencia visual indicada para la adaptación · «The Dzhanibekov effect»,
 
 «Heroic Age» · Kevin MacLeod, Incompetech. Se usa un extracto del MP3 proporcionado, con ajuste de nivel y fundidos. La ficha actual del autor publica la pista bajo CC BY 4.0. [Ficha de Incompetech](https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1100848) · [Licencia CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es).

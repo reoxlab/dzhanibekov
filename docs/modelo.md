@@ -26,7 +26,7 @@ Se comparan los invariantes de referencia `|Iω|` y `½ Σᵢ Iᵢωᵢ²`, dond
 
 Se cuenta un vuelco por cada cruce de `ω₂` por cero. En los 26 s simulados se obtienen los tiempos 1,362, 4,367, 7,372, 10,376, 13,381, 16,386, 19,391, 22,395 y 25,400 s. El intervalo medio entre cruces es de 3,004771 s. Se mide `ω₂ ≈ ±1,19038` vueltas/s, mientras que `ω₁` alcanza extremos de aproximadamente `±1,19038` vueltas/s y `ω₃` varía de `−0,43922` a `−0,02789` vueltas/s. Los picos de la tercera componente tienen signo negativo con el signo elegido para la perturbación inicial.
 
-La ventana de la gráfica abarca 14 s y se desplaza al avanzar la escena de 26 s. La escala vertical es simétrica para que se vea el giro de ambos signos. El intervalo y los extremos anteriores corresponden a la simulación. Las curvas de referencia de @physmagic se describen en la especificación del proyecto.
+La ventana de la gráfica abarca 14 s y se desplaza al avanzar la escena de 26 s. La escala vertical es simétrica para que se vea el giro de ambos signos. El intervalo y los extremos anteriores corresponden a la simulación. Las curvas de referencia de se describen en la especificación del proyecto.
 
 La observación de la tuerca en 1985 se documenta en el trabajo de Trivailo y Kojima (1). La misión Soyuz T‑13 a la Saliut 7 se documenta en Portree (2).
 
